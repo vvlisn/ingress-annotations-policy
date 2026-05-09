@@ -1,0 +1,23 @@
+apiVersion: policies.kubewarden.io/v1
+kind: ClusterAdmissionPolicy
+metadata:
+  name: ingress-annotations-policy
+spec:
+  mode: monitor
+  module: registry://ghcr.io/vvlisn/policies/ingress-annotations-policy:v1.0.0
+  settings:
+    denied_annotations:
+      - nginx.ingress.kubernetes.io/affinity
+      - nginx.ingress.kubernetes.io/session-cookie-name
+  rules:
+    - apiGroups:
+        - networking.k8s.io
+      apiVersions:
+        - v1
+      resources:
+        - ingresses
+      operations:
+        - CREATE
+        - UPDATE
+  mutating: false
+  backgroundAudit: true

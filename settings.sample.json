@@ -1,0 +1,6 @@
+{
+  "denied_annotations": [
+    "nginx.ingress.kubernetes.io/affinity",
+    "nginx.ingress.kubernetes.io/session-cookie-name"
+  ]
+}
